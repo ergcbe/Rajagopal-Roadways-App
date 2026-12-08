@@ -1,0 +1,41 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+      },
+      colors: {
+        surface: '#f8f9ff',
+        'surface-dim': '#cbdbf5',
+        'surface-bright': '#f8f9ff',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#eff4ff',
+        'surface-container': '#e5eeff',
+        'surface-container-high': '#dce9ff',
+        'surface-container-highest': '#d3e4fe',
+        'on-surface': '#0b1c30',
+        'on-surface-variant': '#434652',
+        outline: '#747684',
+        'outline-variant': '#c4c6d5',
+        primary: '#002f81',
+        'on-primary': '#ffffff',
+        'primary-container': '#1545a8',
+        'on-primary-container': '#a5bbff',
+        'primary-fixed': '#dbe1ff',
+        'primary-fixed-dim': '#b3c5ff',
+        secondary: '#b8004a',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#df2160',
+        'on-secondary-container': '#fffbff',
+        'secondary-fixed': '#ffd9de',
+        'on-secondary-fixed': '#400014',
+        error: '#ba1a1a',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+      },
+    },
+  },
+  plugins: [],
+}

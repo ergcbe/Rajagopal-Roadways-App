@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ba1a1a", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "surface-dim": "#cbdbf5", "surface-container-high": "#dce9ff", "surface-tint": "#2f58bb", "on-primary-fixed": "#00174a", "outline": "#747684", "surface-variant": "#d3e4fe", "on-primary-container": "#a5bbff", "secondary": "#b8004a", "secondary-container": "#df2160", "on-secondary-container": "#fffbff", "on-background": "#0b1c30", "secondary-fixed": "#ffd9de", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#ffb2be", "surface-container": "#e5eeff", "outline-variant": "#c4c6d5", "primary-fixed-dim": "#b3c5ff", "on-error-container": "#93000a", "inverse-primary": "#b3c5ff", "on-secondary": "#ffffff", "on-tertiary-container": "#b3bed5", "on-tertiary-fixed-variant": "#3c475a", "on-primary-fixed-variant": "#093fa2", "surface-bright": "#f8f9ff", "tertiary-fixed-dim": "#bcc7de", "on-surface": "#0b1c30", "on-tertiary-fixed": "#111c2d", "tertiary": "#2b3649", "surface-container-highest": "#d3e4fe", "surface": "#f8f9ff", "on-secondary-fixed": "#400014", "on-secondary-fixed-variant": "#900038", "primary-fixed": "#dbe1ff", "background": "#f8f9ff", "tertiary-fixed": "#d8e3fb", "primary": "#002f81", "on-surface-variant": "#434652", "error-container": "#ffdad6", "on-error": "#ffffff", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "tertiary-container": "#424d61", "primary-container": "#1545a8", "inverse-surface": "#213145" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-tablet": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter": "1rem", "space-xl": "2rem", "margin": "1rem", "margin-tablet": "1.5rem" }, "fontFamily": { "headline-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-sm": ["Inter"], "code-num-md": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Inter"], "label-lg": ["Inter"], "code-num-lg": ["Inter"] }, "fontSize": { "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "0", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }], "display-lg": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600" }], "code-num-md": ["16px", { "lineHeight": "20px", "letterSpacing": "0.03em", "fontWeight": "600" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "code-num-lg": ["24px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-28 flex flex-col justify-between pt-safe px-margin"><div class="flex items-center justify-between h-6 pt-1 text-on-surface-variant"><span class="font-code-num-md text-body-sm font-semibold tracking-wide text-on-surface">09:41</span><div class="flex items-center gap-space-xs text-on-surface"><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="flex items-center justify-between pb-2"><div class="flex items-center gap-space-sm min-w-0"><img alt="Rajagopal Roadways ERG Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VD80HfufU1ZvqrCuhw-v7_okBfHBOF99xwjU83fcuUiII9SBQ3ubp3dEiIO7u-AzFnjEq0fyjan0qqC-WOeho_HtdJPVjeNGYfa5VzCyoJdqYBp3zTmvJeoDP9RBPHmnyE_g36XCTAy-FNH_mOe64X3ePqWgFqyCXzQM9_MIv-2n3Oo8oHo5b604VTEnaKJPV6QJJGZy7s5YfxJ7qIEmr31mb3Nvd5XLN0LsgLx1zX"/><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-label-lg font-bold tracking-tight text-primary truncate">RAJAGOPAL ROADWAYS</span></div><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm text-secondary font-bold tracking-wider">ELLAMAL THUNAI</span><span class="text-outline-variant text-[10px]">•</span><span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">CBE Hub</span></div></div></div><div class="flex items-center gap-space-sm flex-shrink-0"><div class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span><span class="font-label-sm text-label-sm text-primary font-bold tracking-wider">ONLINE</span></div><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_4px_rgba(0,0,0,0.1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-KdOn7u-goaJysKL3tynMZCzLYRjE1fFn3igkqzPaFEWmfeGQn86-LbDhsALUfuRHl6dpT5-DXM1Ie1yFdMMAtPpo94-WxZFnqIlA4YdNXQHZCDYmvAwifBmCmkjVPR3Cc5QXgMUrl3aUra6X9cjGhf3Emad5ABMw2kOH-PFh9ET07BTQXlj2Hj8Rfhi9ZCJ3nTavRH3oEB_SXHEmHW48mHFvXVTf26AOa2NCYJA"/><span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface">S</span></div></div></div><div class="h-[2px] w-full bg-secondary-container opacity-90 rounded-full"></div></div></header><main class="flex flex-col relative w-full pt-28 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Offline / Sync Micro-ribbon -->
+<div class="bg-surface-container-high px-margin py-1.5 flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
+<span class="font-label-sm text-label-sm">Connected • Auto-cached locally</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">SPEED ENTRY v2.4</span>
+</div>
+</div>
+<form class="flex flex-col gap-space-md p-margin pb-28" id="parcelBookingForm" onsubmit="event.preventDefault();">
+<!-- Hero / Booking Meta Ribbon -->
+<div class="bg-primary text-on-primary rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">local_shipping</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary-fixed font-bold">EXPRESS PARCEL MANIFEST</span>
+</div>
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-code-num-md text-body-sm font-semibold">
+          Today, 24 Oct 2023
+        </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center font-label-md text-on-primary">
+            RR
+          </div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary-fixed-dim">Booking Officer</span>
+<span class="font-label-md text-label-md font-bold text-on-primary">R. Rajesh (Supervisor CBE-08)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest/15 px-2 py-1 rounded text-on-primary">Depot CBE-01</span>
+</div>
+</div>
+<!-- SECTION A: MANDATORY MANUAL LR NUMBERING -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg font-bold text-primary">Preprinted LR Book Number *</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verify against physical Red Seal consignment leaf</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[22px]">verified</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-space-xs">
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-code-num-lg text-code-num-lg text-primary font-bold">CBE-</span>
+<input class="w-full bg-surface text-primary font-code-num-lg text-code-num-lg font-bold pl-16 pr-12 py-3 rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-inner" id="lrNumberInput" maxlength="6" placeholder="40001" type="text" value="40895"/>
+<button class="absolute right-2 p-2 text-primary hover:text-secondary transition-colors" title="Scan Barcode on Physical LR" type="button">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</button>
+</div>
+<!-- Validation Pill Badges -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">Valid Series (CBE-40001 to CBE-45000)</span>
+</div>
+<div class="flex items-center gap-1.5 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+<span class="font-body-sm text-body-sm">No duplicate entries found in today's register</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-lg p-2.5 flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">policy</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">
+          Physical LR Book is statutory legal document of record under Carriage by Road Act. Automatic software LR allocation is disabled.
+        </p>
+</div>
+<!-- Route Origin & Quick Destination Selector -->
+<div class="flex flex-col gap-space-xs pt-1">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">Operational Route</span>
+<span class="font-body-sm text-body-sm text-primary font-medium">NH-209 Sathyamangalam Ghats</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">trip_origin</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Origin (From)</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Coimbatore (Main Hub CBE-01)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-container text-on-primary px-2 py-0.5 rounded">ORIGIN</span>
+</div>
+<div class="flex items-center gap-2 my-1 px-3">
+<div class="h-4 w-0.5 bg-secondary-container"></div>
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_downward</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Direct Inter-State Transit</span>
+</div>
+<!-- Destination Pills with Quick Tap -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Destination Terminal (To) *</label>
+<div class="flex flex-wrap gap-1.5" id="destinationGroup">
+<button class="dest-chip px-3 py-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+              Thalavadi (THL)
+            </button>
+<button class="dest-chip px-3 py-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+              Chamarajanagar (CMR)
+            </button>
+<button class="dest-chip px-3 py-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+              Nanjangud (NJG)
+            </button>
+<button class="dest-chip px-3 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm" type="button">
+              ✓ Mysuru (Direct MYS)
+            </button>
+<button class="dest-chip px-3 py-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+              Beyond Mysuru (Connecting)
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION B: SENDER (FAST ASSIST TOOLS) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+            1
+          </div>
+<span class="font-headline-sm text-headline-sm text-primary">Consignor (Sender)</span>
+</div>
+<!-- Speed Assist Icons -->
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container flex items-center justify-center" title="Voice Entry" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="p-2 rounded-full bg-surface-container-low text-primary hover:bg-surface-container flex items-center justify-center" title="Capture Card or Challan" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</button>
+</div>
+</div>
+<!-- Quick frequent sender chip -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0">Frequent:</span>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold flex-shrink-0" type="button">
+          ★ Sri Krishna Textiles (98430...)
+        </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex-shrink-0" type="button">
+          Lakshmi Yarn Traders
+        </button>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sender Business Name</span>
+<input class="bg-transparent font-label-lg text-label-lg font-bold text-on-surface focus:outline-none" type="text" value="Sri Krishna Textiles & Spares"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mobile Contact</span>
+<input class="bg-transparent font-code-num-md text-code-num-md font-semibold text-on-surface focus:outline-none" type="tel" value="98430 11224"/>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Station / City</span>
+<input class="bg-transparent font-label-md text-label-md font-semibold text-on-surface focus:outline-none" readonly="" type="text" value="Coimbatore"/>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION C: RECEIVER DETAILS & DELIVERY TYPE -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">
+            2
+          </div>
+<span class="font-headline-sm text-headline-sm text-primary">Consignee (Receiver)</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">MYSURU DELIVERY</span>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Receiver Business Name</span>
+<input class="bg-transparent font-label-lg text-label-lg font-bold text-on-surface focus:outline-none" type="text" value="Mysuru Power Loom Machinery Works"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Receiver Phone</span>
+<input class="bg-transparent font-code-num-md text-code-num-md font-semibold text-on-surface focus:outline-none" type="tel" value="94481 99201"/>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Destination City</span>
+<input class="bg-transparent font-label-md text-label-md font-semibold text-on-surface focus:outline-none" readonly="" type="text" value="Mysuru"/>
+</div>
+</div>
+</div>
+<!-- Delivery Mode Pills -->
+<div class="flex flex-col gap-1.5 pt-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Delivery Mode *</span>
+<div class="grid grid-cols-3 gap-1.5" id="deliveryModeGroup">
+<button class="py-2.5 px-2 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface text-center hover:bg-surface-container-high transition-colors" type="button">
+            Depot Delivery
+          </button>
+<button class="py-2.5 px-2 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface text-center hover:bg-surface-container-high transition-colors" type="button">
+            Office Collection
+          </button>
+<button class="py-2.5 px-2 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm font-bold shadow-sm text-center" type="button">
+            ✓ Door Delivery
+          </button>
+</div>
+</div>
+<!-- Door Delivery Address Accordion Display (Revealed) -->
+<div class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-1 shadow-inner" id="doorDeliveryAddressBlock">
+<div class="flex items-center justify-between text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wide">Door Delivery Address</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.5 rounded font-bold">+₹150 Applied</span>
+</div>
+<textarea class="w-full bg-surface text-on-surface font-body-md text-body-md p-2 rounded focus:outline-none resize-none font-medium mt-1" rows="2">Plot 14-B, Industrial Estate, Hebbal 2nd Stage, Mysuru - 570016</textarea>
+</div>
+</section>
+<!-- SECTION D: DYNAMIC PARCEL ITEMS -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+            3
+          </div>
+<span class="font-headline-sm text-headline-sm text-primary">Consignment Parcels</span>
+</div>
+<span class="bg-surface-container-high text-primary px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold">
+          Total: 6 Packages (2 Items)
+        </span>
+</div>
+<!-- Item Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">inventory_2</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Carton Box</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-primary font-code-num-md text-code-num-md font-bold">
+            Qty: 4 Boxes
+          </div>
+</div>
+<div class="flex items-center justify-between bg-surface p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Description & Specs</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Textile Spares</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Actual Weight</span>
+<span class="font-code-num-md text-code-num-md font-bold text-primary">80 kg</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Handling Tag: Non-Fragile</span>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="text-error p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">shopping_bag</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Gunny Bag</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded text-primary font-code-num-md text-code-num-md font-bold">
+            Qty: 2 Bags
+          </div>
+</div>
+<div class="flex items-center justify-between bg-surface p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Description & Specs</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Raw Cotton Thread spools</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Est. Volume</span>
+<span class="font-code-num-md text-code-num-md font-bold text-primary">Medium Sack</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Handling Tag: Keep Dry</span>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="text-error p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Add Chips for New Items -->
+<div class="flex flex-col gap-1.5 pt-1">
+<span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant">Quick Add Item Type:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Carton Box</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Poly Bag</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Gunny Bag</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Wooden Box</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Rod (Length)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high" type="button">+ Other</button>
+</div>
+</div>
+<!-- ADD PARCEL ITEM Prominent Button -->
+<button class="w-full py-3.5 bg-surface-container-high text-primary hover:bg-surface-variant font-label-lg text-label-lg font-bold rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span>+ ADD PARCEL ITEM</span>
+</button>
+</section>
+<!-- SECTION E: FREIGHT & PAYMENT CALCULATOR -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+            4
+          </div>
+<span class="font-headline-sm text-headline-sm text-primary">Freight & Payment</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Standard Tariff 2023-24</span>
+</div>
+<!-- Breakdown Breakdown Grid -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Base Freight (6 Pkgs / 80kg):</span>
+<span class="font-code-num-md text-code-num-md font-semibold text-on-surface">₹ 850</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Door Delivery Surcharge:</span>
+<span class="font-code-num-md text-code-num-md font-semibold text-on-surface">₹ 150</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Stationary / LR Surcharge:</span>
+<span class="font-code-num-md text-code-num-md text-on-surface-variant">₹ 0 (Waived)</span>
+</div>
+<div class="h-0.5 bg-surface-container my-1"></div>
+<div class="flex items-center justify-between py-1 bg-surface-container rounded-lg px-3">
+<span class="font-label-lg text-label-lg font-bold text-primary">Total Freight Pay:</span>
+<span class="font-code-num-lg text-code-num-lg font-extrabold text-primary">₹ 1,000</span>
+</div>
+</div>
+<!-- Payment Mode Selector -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Payment Type *</span>
+<div class="grid grid-cols-3 gap-2" id="paymentTypeGroup">
+<button class="py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm text-center" type="button">
+            ✓ Paid
+          </button>
+<button class="py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors" type="button">
+            To-Pay
+          </button>
+<button class="py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors" type="button">
+            Account (Credit)
+          </button>
+</div>
+</div>
+<!-- Conditional Payment Sub-panel (When Paid Selected) -->
+<div class="bg-surface-container-high rounded-xl p-3.5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-primary">Settlement Instrument:</span>
+<div class="flex items-center gap-4">
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input checked="" class="w-4 h-4 text-primary accent-primary" name="paidMode" type="radio"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">Cash</span>
+</label>
+<label class="flex items-center gap-1.5 cursor-pointer">
+<input class="w-4 h-4 text-primary accent-primary" name="paidMode" type="radio"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">UPI (GPay / PhonePe)</span>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 flex items-center justify-between shadow-inner">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cash Collected at Counter:</span>
+<span class="font-code-num-md text-code-num-md font-bold text-primary">₹ 1,000.00</span>
+</div>
+<label class="flex items-center gap-2 cursor-pointer pt-0.5">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Issue instant SMS Acknowledgement & LR Copy to Sender</span>
+</label>
+</div>
+</section>
+<!-- SECTION F: E-WAY BILL COMPLIANCE -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+            5
+          </div>
+<span class="font-headline-sm text-headline-sm text-primary">E-Way Bill Compliance</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded">Inter-State GST</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg">
+<span class="font-label-md text-label-md font-semibold text-on-surface">E-Way Bill Attached?</span>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5">
+<button class="px-3 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-sm" type="button">
+            YES
+          </button>
+<button class="px-3 py-1 rounded text-on-surface-variant font-label-sm text-label-sm font-semibold" type="button">
+            NO
+          </button>
+</div>
+</div>
+<!-- E-Way Bill Number Input -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">12-Digit E-Way Bill Number</span>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 font-bold" type="button">
+<span class="material-symbols-outlined text-[16px]">document_scanner</span>
+            OCR Scan
+          </button>
+</div>
+<input class="bg-surface text-primary font-code-num-md text-code-num-md font-bold px-3 py-2 rounded focus:outline-none" type="text" value="2418 9032 1104"/>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Validity:</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">26 Oct 2023</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-primary font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            Valid (48 hrs remaining)
+          </span>
+</div>
+</div>
+</section>
+<!-- Operational Quality Notice -->
+<div class="flex items-center gap-2 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm">Conforms to Tamil Nadu - Karnataka Motor Vehicle Transit Protocols.</span>
+</div>
+</form>
+<!-- SECTION G: FLOATING BOTTOM DOCKED ACTION BAR -->
+<div class="fixed bottom-16 left-0 w-full z-40 bg-surface/95 backdrop-blur-md px-margin py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+<div class="flex items-center gap-space-sm max-w-lg mx-auto">
+<button class="w-14 h-14 rounded-xl bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0 shadow-sm active:bg-surface-variant transition-colors" title="Print Label Preview" type="button">
+<span class="material-symbols-outlined text-[26px]">print</span>
+</button>
+<button class="flex-1 h-14 bg-primary active:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99]" id="saveBookingBtn" type="button">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+<span class="tracking-wide">REVIEW & SAVE BOOKING (LR #40895)</span>
+</button>
+</div>
+</div>
+<!-- Inline Micro-interactions for Instant Operations -->
+<script>
+    (function initParcelBookingInteractions() {
+      const lrInput = document.getElementById('lrNumberInput');
+      const saveBtn = document.getElementById('saveBookingBtn');
+
+      if (lrInput && saveBtn) {
+        lrInput.addEventListener('input', function(e) {
+          const val = e.target.value.trim() || '-----';
+          const btnText = saveBtn.querySelector('span:last-child');
+          if (btnText) {
+            btnText.textContent = `REVIEW & SAVE BOOKING (LR #${val})`;
+          }
+        });
+      }
+
+      // Interactive pill active toggle helpers for fast desk entry
+      function makeToggleable(containerId, activeClassList, inactiveClassList) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const buttons = container.querySelectorAll('button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => {
+              b.className = inactiveClassList;
+              if (b.textContent.startsWith('✓ ')) {
+                b.textContent = b.textContent.replace('✓ ', '');
+              }
+            });
+            btn.className = activeClassList;
+            if (!btn.textContent.startsWith('✓ ')) {
+              btn.textContent = '✓ ' + btn.textContent.trim();
+            }
+          });
+        });
+      }
+
+      makeToggleable(
+        'destinationGroup', 
+        'dest-chip px-3 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm',
+        'dest-chip px-3 py-2 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors'
+      );
+
+      makeToggleable(
+        'paymentTypeGroup',
+        'py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm text-center',
+        'py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold text-center hover:bg-surface-container-high transition-colors'
+      );
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="[&>div]:bg-primary-container [&>div]:text-on-primary [&>span:last-child]:font-bold [&>span:last-child]:text-primary"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[48px] py-1 text-on-surface-variant group" data-path="dashboard" href="#"><div class="flex items-center justify-center w-12 h-7 rounded-full transition-all duration-200 text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">dashboard</span></div><span class="font-label-sm text-label-sm mt-0.5 text-on-surface-variant truncate max-w-[64px]">Dashboard</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full min-w-[48px] py-1 text-on-surface-variant group [&>div]:bg-primary-container [&>div]:text-on-primary [&>span:last-child]:font-bold [&>span:last-child]:text-primary" data-path="new-booking" href="#"><div class="flex items-center justify-center w-12 h-7 rounded-full transition-all duration-200 text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">add_box</span></div><span class="font-label-sm text-label-sm mt-0.5 text-on-surface-variant truncate max-w-[64px]">New Booking</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[48px] py-1 text-on-surface-variant group" data-path="track-lr" href="#"><div class="flex items-center justify-center w-12 h-7 rounded-full transition-all duration-200 text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">search</span></div><span class="font-label-sm text-label-sm mt-0.5 text-on-surface-variant truncate max-w-[64px]">Track LR</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[48px] py-1 text-on-surface-variant group" data-path="trips" href="#"><div class="flex items-center justify-center w-12 h-7 rounded-full transition-all duration-200 text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">local_shipping</span></div><span class="font-label-sm text-label-sm mt-0.5 text-on-surface-variant truncate max-w-[64px]">Trips</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[48px] py-1 text-on-surface-variant group" data-path="accounts" href="#"><div class="flex items-center justify-center w-12 h-7 rounded-full transition-all duration-200 text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">receipt_long</span></div><span class="font-label-sm text-label-sm mt-0.5 text-on-surface-variant truncate max-w-[64px]">Accounts</span></a></div></nav></body></html>

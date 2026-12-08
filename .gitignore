@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript incremental cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Vite / tool caches & logs
+.vite/
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Editor & OS temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
