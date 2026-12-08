@@ -183,8 +183,11 @@ export function App() {
         {activeTab === 'trips' && (
           <TripsView
             trips={trips}
+            depots={INITIAL_DEPOTS}
+            waybills={waybills}
             highlightedPlate={highlightedPlate}
             onAcknowledgeHandover={handleAcknowledgeHandover}
+            onOpenReceipt={setReceiptWaybill}
           />
         )}
 

@@ -56,7 +56,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 <Icon className="h-[19px] w-[19px]" />
               </div>
               <span
-                className={`max-w-full truncate px-0.5 text-[10px] leading-tight tracking-wide sm:text-[11px] ${
+                className={`max-w-full truncate px-0.5 text-[9.5px] leading-tight tracking-normal sm:text-[11px] sm:tracking-wide ${
                   active ? 'font-bold text-primary' : 'font-semibold text-on-surface-variant'
                 }`}
               >

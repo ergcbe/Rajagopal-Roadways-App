@@ -1,21 +1,43 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Truck, MapPin, Phone, CheckCircle2, Clock } from 'lucide-react';
-import { TripUnit } from '../types';
+import { DepotNode, TripUnit, Waybill } from '../types';
 import { formatINR } from '../data/initialData';
 import { useI18n } from '../i18n/I18nContext';
+import { CorridorTracker } from './CorridorTracker';
 
 interface TripsViewProps {
   trips: TripUnit[];
+  depots: DepotNode[];
+  waybills: Waybill[];
   highlightedPlate: string | null;
   onAcknowledgeHandover: (tripId: string) => void;
+  onOpenReceipt: (waybill: Waybill) => void;
 }
 
 export const TripsView: React.FC<TripsViewProps> = ({
   trips,
+  depots,
+  waybills,
   highlightedPlate,
   onAcknowledgeHandover,
+  onOpenReceipt,
 }) => {
   const { t } = useI18n();
+  const [selectedTripId, setSelectedTripId] = useState<string>(() => {
+    const matched = highlightedPlate
+      ? trips.find((tr) => tr.plate === highlightedPlate)
+      : undefined;
+    return matched?.id ?? trips[0]?.id ?? '';
+  });
+
+  useEffect(() => {
+    if (!highlightedPlate) return;
+    const matched = trips.find((tr) => tr.plate === highlightedPlate);
+    if (matched) {
+      setSelectedTripId(matched.id);
+    }
+  }, [highlightedPlate, trips]);
+
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 pt-4 pb-24">
       <div className="flex items-start justify-between gap-2">
@@ -28,13 +50,23 @@ export const TripsView: React.FC<TripsViewProps> = ({
         </span>
       </div>
 
+      <CorridorTracker
+        trips={trips}
+        depots={depots}
+        waybills={waybills}
+        selectedTripId={selectedTripId}
+        onSelectTripId={setSelectedTripId}
+        onOpenReceipt={onOpenReceipt}
+      />
+
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
         {trips.map((trip) => {
           const loadPct = Math.min(
             100,
             Math.round((trip.loadedPackages / trip.capacityPackages) * 100)
           );
-          const highlighted = highlightedPlate === trip.plate;
+          const highlighted =
+            highlightedPlate === trip.plate || selectedTripId === trip.id;
 
           return (
             <div
@@ -46,7 +78,11 @@ export const TripsView: React.FC<TripsViewProps> = ({
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedTripId(trip.id)}
+                  className="flex items-center gap-2.5 text-left"
+                >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
                     <Truck className="h-5 w-5" />
                   </div>
@@ -56,7 +92,7 @@ export const TripsView: React.FC<TripsViewProps> = ({
                     </h2>
                     <p className="text-xs font-semibold text-secondary">{trip.routeStatus}</p>
                   </div>
-                </div>
+                </button>
                 <span className="inline-flex items-center gap-1 rounded-full bg-surface-container px-2 py-0.5 text-[11px] font-bold text-primary">
                   <Clock className="h-3 w-3" />
                   {trip.eta}

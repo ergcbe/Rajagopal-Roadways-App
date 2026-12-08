@@ -217,6 +217,26 @@ const en = {
   keypadTitleWeight: 'Enter Actual Weight (kg)',
   keypadTitleEway: 'Enter 12-Digit E-Way Bill',
   closeDialog: 'Close dialog',
+
+  // Corridor SVG Tracker (Step 3)
+  corridorTrackerTitle: 'Interactive Corridor Progress Tracker',
+  corridorNotLiveGpsNotice: 'Trip progress visualisation (checkpoint-based — not live GPS)',
+  selectTripToTrack: 'Select trip:',
+  stopStatusCompleted: 'Completed',
+  stopStatusCurrent: 'Current Stop',
+  stopStatusUpcoming: 'Upcoming',
+  stopCoimbatore: 'Coimbatore',
+  stopThalavadi: 'Thalavadi',
+  stopChamarajanagar: 'Chamarajanagar',
+  stopNanjangud: 'Nanjangud',
+  stopMysore: 'Mysore',
+  selectedStopDetails: 'Selected Stop Details',
+  vehiclesAtStop: 'Vehicles at This Checkpoint',
+  noVehiclesAtStop: 'No active vehicle currently halted at this checkpoint.',
+  depotInfoLabel: 'Depot Manifest Status',
+  originHubSummary: 'Origin Dispatch Hub • NH-209 Starting Terminal',
+  matchingWaybillsLabel: 'Waybills for Stop',
+  noMatchingWaybillsStop: 'No individual LRs in current view for this stop.',
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -425,6 +445,25 @@ const ta: Record<TranslationKey, string> = {
   keypadTitleWeight: 'எடையை உள்ளிடவும் (kg)',
   keypadTitleEway: '12-இலக்க E-Way பில் எண்',
   closeDialog: 'உரையாடலை மூடு',
+
+  corridorTrackerTitle: 'வழித்தட பயண முன்னேற்ற வரைபடம்',
+  corridorNotLiveGpsNotice: 'பயண நிலை காட்சிப்படுத்தல் (நிலையப் பதிவு அடிப்படையில் — நேரடி GPS அல்ல)',
+  selectTripToTrack: 'வாகனத்தைத் தேர்ந்தெடுக்கவும்:',
+  stopStatusCompleted: 'கடந்தது',
+  stopStatusCurrent: 'தற்போதைய நிலையம்',
+  stopStatusUpcoming: 'வரவிருக்கும்',
+  stopCoimbatore: 'கோயம்புத்தூர்',
+  stopThalavadi: 'தாளவாடி',
+  stopChamarajanagar: 'சாமராஜநகர்',
+  stopNanjangud: 'நஞ்சன்கூடு',
+  stopMysore: 'மைசூர்',
+  selectedStopDetails: 'தேர்ந்தெடுக்கப்பட்ட நிலைய விவரம்',
+  vehiclesAtStop: 'இந்த நிலையத்தில் உள்ள வாகனங்கள்',
+  noVehiclesAtStop: 'தற்போது இந்த நிலையத்தில் வாகனம் எதுவும் இல்லை.',
+  depotInfoLabel: 'டிப்போ சரக்கு நிலை',
+  originHubSummary: 'புறப்படும் முதன்மை மையம் • NH-209 தொடக்க முனையம்',
+  matchingWaybillsLabel: 'இந்த நிலையத்திற்கான LRகள்',
+  noMatchingWaybillsStop: 'தற்போதைய பட்டியலில் இந்த நிலையத்திற்கு LR இல்லை.',
 };
 
 const kn: Record<TranslationKey, string> = {
@@ -631,6 +670,25 @@ const kn: Record<TranslationKey, string> = {
   keypadTitleWeight: 'ತೂಕವನ್ನು ನಮೂದಿಸಿ (kg)',
   keypadTitleEway: '12-ಅಂಕಿಯ E-Way ಬಿಲ್ ಸಂಖ್ಯೆ',
   closeDialog: 'ಸಂವಾದ ಮುಚ್ಚಿ',
+
+  corridorTrackerTitle: 'ಸಂವಾದಾತ್ಮಕ ಕಾರಿಡಾರ್ ಪ್ರಗತಿ ಟ್ರ್ಯಾಕರ್',
+  corridorNotLiveGpsNotice: 'ಟ್ರಿಪ್ ಪ್ರಗತಿ ದೃಶ್ಯೀಕರಣ (ಚೆಕ್‌ಪಾಯಿಂಟ್ ಆಧಾರಿತ — ಲೈವ್ GPS ಅಲ್ಲ)',
+  selectTripToTrack: 'ಟ್ರಿಪ್ ಆಯ್ಕೆಮಾಡಿ:',
+  stopStatusCompleted: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+  stopStatusCurrent: 'ಪ್ರಸ್ತುತ ನಿಲ್ದಾಣ',
+  stopStatusUpcoming: 'ಮುಂಬರುವ',
+  stopCoimbatore: 'ಕೊಯಮತ್ತೂರು',
+  stopThalavadi: 'ತಾಳವಾಡಿ',
+  stopChamarajanagar: 'ಚಾಮರಾಜನಗರ',
+  stopNanjangud: 'ನಂಜನಗೂಡು',
+  stopMysore: 'ಮೈಸೂರು',
+  selectedStopDetails: 'ಆಯ್ಕೆಮಾಡಿದ ನಿಲ್ದಾಣದ ವಿವರಗಳು',
+  vehiclesAtStop: 'ಈ ಚೆಕ್‌ಪಾಯಿಂಟ್‌ನಲ್ಲಿರುವ ವಾಹನಗಳು',
+  noVehiclesAtStop: 'ಈ ಚೆಕ್‌ಪಾಯಿಂಟ್‌ನಲ್ಲಿ ಪ್ರಸ್ತುತ ಯಾವುದೇ ವಾಹನ ನಿಂತಿಲ್ಲ.',
+  depotInfoLabel: 'ಡಿಪೋ ಮ್ಯಾನಿಫೆಸ್ಟ್ ಸ್ಥಿತಿ',
+  originHubSummary: 'ಮೂಲ ರವಾನೆ ಕೇಂದ್ರ • NH-209 ಆರಂಭಿಕ ಟರ್ಮಿನಲ್',
+  matchingWaybillsLabel: 'ನಿಲ್ದಾಣದ ವೇಬಿಲ್‌ಗಳು',
+  noMatchingWaybillsStop: 'ಈ ನಿಲ್ದಾಣಕ್ಕೆ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಯಲ್ಲಿ LR ದಾಖಲೆಗಳಿಲ್ಲ.',
 };
 
 export const TRANSLATIONS: Record<Locale, Record<TranslationKey, string>> = {
