@@ -23,9 +23,10 @@ import {
   TripUnit,
   Waybill,
 } from '../types';
-import { BASELINE_SHIFT, INITIAL_WAYBILLS, formatINR } from '../data/initialData';
+import { BASELINE_SHIFT, formatINR } from '../data/initialData';
 import { useI18n } from '../i18n/I18nContext';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
+import { computeShiftTotals } from '../utils/dailyClosing';
 
 interface DashboardViewProps {
   waybills: Waybill[];
@@ -63,60 +64,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     excCloseRef
   );
 
-  // Compute deltas for any bookings created in this session beyond the initial 4 seed items
-  const initialIds = new Set(INITIAL_WAYBILLS.map((w) => w.id));
-  const addedWaybills = waybills.filter((w) => !initialIds.has(w.id));
-
-  let addedCartons = 0;
-  let addedGunny = 0;
-  let addedPoly = 0;
-  let addedWoodRod = 0;
-  let addedPaidCash = 0;
-  let addedPaidUpi = 0;
-  let addedToPay = 0;
-  let addedAccount = 0;
-  let addedConnecting = 0;
-
-  for (const w of addedWaybills) {
-    for (const item of w.items) {
-      if (item.type === 'Carton Box') addedCartons += item.qty;
-      else if (item.type === 'Gunny Bag') addedGunny += item.qty;
-      else if (item.type === 'Poly Bag') addedPoly += item.qty;
-      else addedWoodRod += item.qty;
-    }
-    if (w.paymentType === 'paid') {
-      if (w.paidInstrument === 'upi') addedPaidUpi += w.totalFreight;
-      else addedPaidCash += w.totalFreight;
-    } else if (w.paymentType === 'to-pay') {
-      addedToPay += w.totalFreight;
-    } else {
-      addedAccount += w.totalFreight;
-    }
-    if (w.destinationCode === 'CONN') {
-      addedConnecting += w.totalPackages;
-    }
-  }
-
-  const totalLRs = BASELINE_SHIFT.totalLRs + addedWaybills.length;
-  const cartonCount = BASELINE_SHIFT.cartonCount + addedCartons;
-  const gunnyCount = BASELINE_SHIFT.gunnyCount + addedGunny;
-  const polyCount = BASELINE_SHIFT.polyCount + addedPoly;
-  const woodRodCount = BASELINE_SHIFT.woodRodCount + addedWoodRod;
-  const totalPackages = cartonCount + gunnyCount + polyCount + woodRodCount;
-
-  const paidCash = BASELINE_SHIFT.paidCash + addedPaidCash;
-  const paidUpi = BASELINE_SHIFT.paidUpi + addedPaidUpi;
-  const paidTotal = paidCash + paidUpi;
-  const toPayTotal = BASELINE_SHIFT.toPayTotal + addedToPay;
-  const accountTotal = BASELINE_SHIFT.accountTotal + addedAccount;
-  const totalRevenue = paidTotal + toPayTotal + accountTotal;
+  const {
+    totalLRs,
+    cartonCount,
+    gunnyCount,
+    polyCount,
+    woodRodCount,
+    totalPackages,
+    paidCash,
+    paidUpi,
+    paidTotal,
+    toPayTotal,
+    accountTotal,
+    grandTotal: totalRevenue,
+    connectingTotal,
+    inConnectingTransit,
+  } = computeShiftTotals(waybills, trips);
 
   const paidPct = totalRevenue > 0 ? (paidTotal / totalRevenue) * 100 : 55;
   const toPayPct = totalRevenue > 0 ? (toPayTotal / totalRevenue) * 100 : 34;
   const accountPct = Math.max(0, 100 - paidPct - toPayPct);
-
-  const connectingTotal = BASELINE_SHIFT.connectingTotal + addedConnecting;
-  const inConnectingTransit = BASELINE_SHIFT.inConnectingTransit + addedConnecting;
 
   const unresolvedExceptions = exceptions.filter((e) => !e.resolved);
 

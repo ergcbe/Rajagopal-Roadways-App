@@ -1,8 +1,20 @@
 import React, { useState } from 'react';
-import { Wallet, CheckCircle2, FileSpreadsheet, Calculator } from 'lucide-react';
+import {
+  Wallet,
+  CheckCircle2,
+  FileSpreadsheet,
+  Calculator,
+  Download,
+  FileDown,
+} from 'lucide-react';
 import { TripUnit, Waybill } from '../types';
-import { BASELINE_SHIFT, INITIAL_WAYBILLS, formatINR } from '../data/initialData';
+import { formatINR } from '../data/initialData';
 import { useI18n } from '../i18n/I18nContext';
+import {
+  computeShiftTotals,
+  downloadDailyClosingCsv,
+  exportDailyClosingPdf,
+} from '../utils/dailyClosing';
 
 interface AccountsViewProps {
   waybills: Waybill[];
@@ -20,34 +32,25 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
   const { t } = useI18n();
   const [closingSubmitted, setClosingSubmitted] = useState(false);
 
-  const initialIds = new Set(INITIAL_WAYBILLS.map((w) => w.id));
-  const addedWaybills = waybills.filter((w) => !initialIds.has(w.id));
+  const {
+    totalLRs,
+    paidCash,
+    paidUpi,
+    toPayTotal,
+    accountTotal,
+    grandTotal,
+    pendingDriverCash,
+  } = computeShiftTotals(waybills, trips);
 
-  let addedCash = 0;
-  let addedUpi = 0;
-  let addedToPay = 0;
-  let addedAccount = 0;
+  const handleExportCsv = () => {
+    downloadDailyClosingCsv({ waybills, trips, closingSubmitted });
+    onNotify(t('csvExportedToast'));
+  };
 
-  for (const w of addedWaybills) {
-    if (w.paymentType === 'paid') {
-      if (w.paidInstrument === 'upi') addedUpi += w.totalFreight;
-      else addedCash += w.totalFreight;
-    } else if (w.paymentType === 'to-pay') {
-      addedToPay += w.totalFreight;
-    } else {
-      addedAccount += w.totalFreight;
-    }
-  }
-
-  const paidCash = BASELINE_SHIFT.paidCash + addedCash;
-  const paidUpi = BASELINE_SHIFT.paidUpi + addedUpi;
-  const toPayTotal = BASELINE_SHIFT.toPayTotal + addedToPay;
-  const accountTotal = BASELINE_SHIFT.accountTotal + addedAccount;
-  const grandTotal = paidCash + paidUpi + toPayTotal + accountTotal;
-
-  const pendingDriverCash = trips
-    .filter((t) => !t.reconciled)
-    .reduce((sum, t) => sum + t.cashToReconcile, 0);
+  const handleExportPdf = () => {
+    exportDailyClosingPdf({ waybills, trips, closingSubmitted });
+    onNotify(t('pdfExportedToast'));
+  };
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 pt-4 pb-24">
@@ -57,7 +60,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
           <p className="text-xs text-on-surface-variant">{t('accountsClosingSub')}</p>
         </div>
         <span className="rounded-full bg-surface-container px-2.5 py-1 text-xs font-bold text-primary tabular-nums">
-          {BASELINE_SHIFT.totalLRs + addedWaybills.length} {t('kpiLrsUnit')}
+          {totalLRs} {t('kpiLrsUnit')}
         </span>
       </div>
 
@@ -65,7 +68,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
       <section className="rounded-xl border border-outline-variant/40 bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wallet className="h-5 w-5 text-primary" />
+            <Wallet className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 className="text-base font-bold text-on-surface">
               {t('consolidatedShiftLedger')}
             </h2>
@@ -107,7 +110,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
       <section className="rounded-xl border border-outline-variant/40 bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-secondary" />
+            <Calculator className="h-5 w-5 text-secondary" aria-hidden="true" />
             <h2 className="text-base font-bold text-on-surface">
               {t('driverCashReconciliation')}
             </h2>
@@ -133,7 +136,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
               </div>
               {trip.reconciled ? (
                 <span className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-bold text-emerald-700">
-                  <CheckCircle2 className="h-4 w-4" />
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   {t('settled')}
                 </span>
               ) : (
@@ -150,10 +153,10 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
         </div>
       </section>
 
-      {/* Daily Closing Action */}
-      <section className="flex flex-col items-start justify-between gap-3 rounded-xl bg-primary p-4 text-white sm:flex-row sm:items-center">
+      {/* Daily Closing Action & Exports */}
+      <section className="flex flex-col justify-between gap-3 rounded-xl bg-primary p-4 text-white lg:flex-row lg:items-center">
         <div className="flex items-center gap-3">
-          <FileSpreadsheet className="h-6 w-6 shrink-0 text-secondary-fixed" />
+          <FileSpreadsheet className="h-6 w-6 shrink-0 text-secondary-fixed" aria-hidden="true" />
           <div>
             <h3 className="text-sm font-bold">{t('dailyClosingManifest')}</h3>
             <p className="text-xs text-primary-fixed">
@@ -161,21 +164,41 @@ export const AccountsView: React.FC<AccountsViewProps> = ({
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          disabled={closingSubmitted}
-          onClick={() => {
-            setClosingSubmitted(true);
-            onNotify('Daily Closing Manifest submitted to Coimbatore Head Office.');
-          }}
-          className={`min-h-[48px] shrink-0 rounded-xl px-4 text-xs font-bold transition-colors ${
-            closingSubmitted
-              ? 'bg-emerald-500 text-white'
-              : 'bg-white text-primary hover:bg-surface-container'
-          }`}
-        >
-          {closingSubmitted ? t('closingSubmittedBtn') : t('submitDailyClosing')}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-white/15 px-3.5 text-xs font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>{t('exportCsv')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportPdf}
+            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-white/15 px-3.5 text-xs font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25"
+          >
+            <FileDown className="h-4 w-4" aria-hidden="true" />
+            <span>{t('exportPdf')}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={closingSubmitted}
+            onClick={() => {
+              setClosingSubmitted(true);
+              onNotify('Daily Closing Manifest submitted to Coimbatore Head Office.');
+            }}
+            className={`min-h-[48px] shrink-0 rounded-xl px-4 text-xs font-bold transition-colors ${
+              closingSubmitted
+                ? 'bg-emerald-500 text-white'
+                : 'bg-white text-primary hover:bg-surface-container'
+            }`}
+          >
+            {closingSubmitted ? t('closingSubmittedBtn') : t('submitDailyClosing')}
+          </button>
+        </div>
       </section>
     </div>
   );

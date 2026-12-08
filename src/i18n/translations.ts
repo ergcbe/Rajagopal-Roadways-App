@@ -237,6 +237,12 @@ const en = {
   originHubSummary: 'Origin Dispatch Hub • NH-209 Starting Terminal',
   matchingWaybillsLabel: 'Waybills for Stop',
   noMatchingWaybillsStop: 'No individual LRs in current view for this stop.',
+
+  // Daily Closing Exports (Step 4)
+  exportCsv: 'Export CSV',
+  exportPdf: 'Export PDF',
+  csvExportedToast: 'Daily Closing CSV downloaded.',
+  pdfExportedToast: 'Daily Closing PDF downloaded.',
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -464,6 +470,11 @@ const ta: Record<TranslationKey, string> = {
   originHubSummary: 'புறப்படும் முதன்மை மையம் • NH-209 தொடக்க முனையம்',
   matchingWaybillsLabel: 'இந்த நிலையத்திற்கான LRகள்',
   noMatchingWaybillsStop: 'தற்போதைய பட்டியலில் இந்த நிலையத்திற்கு LR இல்லை.',
+
+  exportCsv: 'CSV பதிவிறக்கம்',
+  exportPdf: 'PDF பதிவிறக்கம்',
+  csvExportedToast: 'தினசரி முடிவு CSV பதிவிறக்கப்பட்டது.',
+  pdfExportedToast: 'தினசரி முடிவு PDF பதிவிறக்கப்பட்டது.',
 };
 
 const kn: Record<TranslationKey, string> = {
@@ -689,6 +700,11 @@ const kn: Record<TranslationKey, string> = {
   originHubSummary: 'ಮೂಲ ರವಾನೆ ಕೇಂದ್ರ • NH-209 ಆರಂಭಿಕ ಟರ್ಮಿನಲ್',
   matchingWaybillsLabel: 'ನಿಲ್ದಾಣದ ವೇಬಿಲ್‌ಗಳು',
   noMatchingWaybillsStop: 'ಈ ನಿಲ್ದಾಣಕ್ಕೆ ಪ್ರಸ್ತುತ ಪಟ್ಟಿಯಲ್ಲಿ LR ದಾಖಲೆಗಳಿಲ್ಲ.',
+
+  exportCsv: 'CSV ರಫ್ತು',
+  exportPdf: 'PDF ರಫ್ತು',
+  csvExportedToast: 'ದೈನಂದಿನ ಮುಕ್ತಾಯ CSV ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.',
+  pdfExportedToast: 'ದೈನಂದಿನ ಮುಕ್ತಾಯ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.',
 };
 
 export const TRANSLATIONS: Record<Locale, Record<TranslationKey, string>> = {
