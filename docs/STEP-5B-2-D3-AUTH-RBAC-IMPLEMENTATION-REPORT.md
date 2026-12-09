@@ -4,7 +4,9 @@
 - **Repository:** `D:\AI-PROJECTS\rajagopal-roadways-app` (`ergcbe/Rajagopal-Roadways-App`)
 - **Branch:** `main`
 - **Stage:** `5B.2-D3` (Authentication, 5-Role RBAC, Depot-Level Permissions, Sessions & Audit)
-- **Status:** Pre-Commit Verification Passed — Ready for Founder Commit Approval (Not committed or pushed; stopped before `D4`/`D8`)
+- **Status:** Committed & Pushed to `main` (Stopped before `D4`/`D8`)
+- **Feature Commit Hash:** `fc36a04bc8c4dc3f99cd66725a28869ea636ec58` (`fc36a04`)
+- **GitHub Commit URL:** `https://github.com/ergcbe/Rajagopal-Roadways-App/commit/fc36a04bc8c4dc3f99cd66725a28869ea636ec58`
 
 ---
 
