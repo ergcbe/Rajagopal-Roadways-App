@@ -5,6 +5,7 @@ import { createDatabaseClient, type DatabaseClient } from './db/pool.js';
 import { registerAuthPlugin } from './plugins/auth.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import { registerAdminRoutes } from './modules/admin/users.routes.js';
+import { registerLrRoutes } from './modules/lr/routes.js';
 import { getIstDateString, getIstIsoTimestamp } from './utils/istDate.js';
 
 export interface BuildAppOptions {
@@ -59,6 +60,7 @@ export async function buildApp({
 
   await registerAuthRoutes(app, env, db);
   await registerAdminRoutes(app, db);
+  await registerLrRoutes(app, db);
 
   app.addHook('onClose', async () => {
     await db.close();
