@@ -2,6 +2,9 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
 import type { EnvConfig } from './config/env.js';
 import { createDatabaseClient, type DatabaseClient } from './db/pool.js';
+import { registerAuthPlugin } from './plugins/auth.js';
+import { registerAuthRoutes } from './modules/auth/routes.js';
+import { registerAdminRoutes } from './modules/admin/users.routes.js';
 import { getIstDateString, getIstIsoTimestamp } from './utils/istDate.js';
 
 export interface BuildAppOptions {
@@ -11,8 +14,7 @@ export interface BuildAppOptions {
 }
 
 /**
- * Builds and configures the isolated Fastify server for Stage 5B.2-D1.
- * No authentication, business tables, or migrations are registered in D1.
+ * Builds and configures the Rajagopal Roadways Fastify REST server (Stage 5B.2-D1..D3).
  */
 export async function buildApp({
   env,
@@ -22,9 +24,11 @@ export async function buildApp({
   const app = Fastify({ logger });
 
   await app.register(cors, {
-    origin: env.corsOrigin,
+    origin: env.corsOrigins.length === 1 ? env.corsOrigins[0] : env.corsOrigins,
     credentials: true,
   });
+
+  await registerAuthPlugin(app, env, db);
 
   app.get('/health', async (_request, reply) => {
     const dbHealth = await db.checkHealth();
@@ -52,6 +56,9 @@ export async function buildApp({
       database: dbHealth,
     });
   });
+
+  await registerAuthRoutes(app, env, db);
+  await registerAdminRoutes(app, db);
 
   app.addHook('onClose', async () => {
     await db.close();

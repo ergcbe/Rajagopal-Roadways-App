@@ -1,4 +1,4 @@
-import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from 'pg';
+import { Pool, type QueryResult, type QueryResultRow } from 'pg';
 import type { EnvConfig } from '../config/env.js';
 import { getIstDateString } from '../utils/istDate.js';
 
@@ -54,7 +54,7 @@ export type DatabaseHealthStatus =
 export interface DatabaseClient {
   readonly isConfigured: boolean;
   checkHealth(): Promise<DatabaseHealthStatus>;
-  withTransaction<T>(fn: (client: PoolClient | QueryableClient) => Promise<T>): Promise<T>;
+  withTransaction<T>(fn: (client: QueryableClient) => Promise<T>): Promise<T>;
   close(): Promise<void>;
 }
 
@@ -82,14 +82,28 @@ function sanitizeDatabaseError(err: unknown): { code: string | null; message: st
   };
 }
 
+export interface CreateDatabaseClientOptions {
+  /** Optional PostgreSQL search_path applied transactionally via SET LOCAL search_path (e.g. 'test_isolated, extensions'). */
+  searchPath?: string;
+}
+
+const VALID_SEARCH_PATH = /^[a-z_][a-z0-9_]*(?:,\s*[a-z_][a-z0-9_]*)*$/;
+
 /**
  * Creates a pure-JS pg database wrapper. When DATABASE_URL is absent, missing DB config
  * is surfaced cleanly via checkHealth() and explicit errors on transactional calls.
  */
 export function createDatabaseClient(
   env: Pick<EnvConfig, 'databaseUrl' | 'dbSsl' | 'dbPoolMax' | 'dbConnectTimeoutMs' | 'dbIdleTimeoutMs'>,
-  injectedPool?: PoolLike
+  injectedPool?: PoolLike,
+  options: CreateDatabaseClientOptions = {}
 ): DatabaseClient {
+  if (options.searchPath && !VALID_SEARCH_PATH.test(options.searchPath)) {
+    throw new Error(`Invalid PostgreSQL search_path: "${options.searchPath}"`);
+  }
+
+  let closed = false;
+
   const pool: PoolLike | null =
     injectedPool ??
     (env.databaseUrl
@@ -158,7 +172,7 @@ export function createDatabaseClient(
       }
     },
 
-    async withTransaction<T>(fn: (client: PoolClient | QueryableClient) => Promise<T>): Promise<T> {
+    async withTransaction<T>(fn: (client: QueryableClient) => Promise<T>): Promise<T> {
       if (!pool) {
         throw new Error(
           'PostgreSQL database is not configured (DATABASE_URL missing); cannot open transaction.'
@@ -167,6 +181,9 @@ export function createDatabaseClient(
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
+        if (options.searchPath) {
+          await client.query(`SET LOCAL search_path TO ${options.searchPath}`);
+        }
         const value = await fn(client);
         await client.query('COMMIT');
         return value;
@@ -183,7 +200,8 @@ export function createDatabaseClient(
     },
 
     async close(): Promise<void> {
-      if (pool) {
+      if (pool && !closed) {
+        closed = true;
         await pool.end();
       }
     },

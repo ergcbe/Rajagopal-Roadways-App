@@ -15,6 +15,11 @@ async function start(): Promise<void> {
     throw err;
   }
 
+  if (env.nodeEnv === 'production' && !env.jwtAccessSecret) {
+    console.error('[CONFIG ERROR] JWT_ACCESS_SECRET (min 32 chars) is required in production.');
+    process.exit(1);
+  }
+
   const db = createDatabaseClient(env);
   const app = await buildApp({ env, db, logger: true });
 
@@ -53,7 +58,7 @@ async function start(): Promise<void> {
   try {
     await app.listen({ host: env.host, port: env.port });
     app.log.info(
-      `Rajagopal Roadways Fastify backend (5B.2-D1) listening on http://${env.host}:${env.port}`
+      `Rajagopal Roadways Fastify backend listening on http://${env.host}:${env.port}`
     );
   } catch (listenErr) {
     app.log.error(listenErr, 'Failed to bind Fastify HTTP port');

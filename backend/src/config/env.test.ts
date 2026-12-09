@@ -42,5 +42,19 @@ describe('parseEnv', () => {
       parseEnv({ DATABASE_URL: 'mysql://user:pass@localhost:3306/db' })
     ).toThrow(EnvConfigurationError);
     expect(() => parseEnv({ PORT: '99999' })).toThrow(EnvConfigurationError);
+    expect(() => parseEnv({ JWT_ACCESS_SECRET: 'too-short' })).toThrow(EnvConfigurationError);
+  });
+
+  it('normalizes Stage 5B.2-D3 auth/session defaults and multi-origin CORS lists', () => {
+    const prodCfg = parseEnv({
+      NODE_ENV: 'production',
+      CORS_ORIGIN: 'https://app.rajagopal.in, http://localhost:5173',
+      JWT_ACCESS_SECRET: 'prod-secret-key-at-least-32-characters-long',
+    });
+    expect(prodCfg.corsOrigins).toEqual(['https://app.rajagopal.in', 'http://localhost:5173']);
+    expect(prodCfg.cookieSecure).toBe(true);
+    expect(prodCfg.jwtAccessTtlSeconds).toBe(900);
+    expect(prodCfg.refreshTokenTtlDays).toBe(7);
+    expect(prodCfg.loginMaxFailedAttempts).toBe(5);
   });
 });
